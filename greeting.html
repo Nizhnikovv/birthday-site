@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С ДНЁМ РОЖДЕНИЯ!</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    font-family: "Impact", "Arial Black", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(45deg, #ff0080, #ff8c00, #ffed00, #00ff00, #00d4ff, #ff00ff);
+    background-size: 400% 400%;
+    animation: bg-shift 3s ease infinite;
+  }
+
+  @keyframes bg-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .marquee {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    font-size: 3rem;
+    color: yellow;
+    text-shadow: 0 0 20px red, 3px 3px 0 black;
+    white-space: nowrap;
+    font-weight: 900;
+    z-index: 20;
+  }
+
+  .marquee.top {
+    top: 0;
+    animation: scroll-left 15s linear infinite;
+  }
+
+  .marquee.bottom {
+    bottom: 0;
+    animation: scroll-right 18s linear infinite;
+    color: #0ff;
+    text-shadow: 0 0 20px magenta, 3px 3px 0 black;
+  }
+
+  @keyframes scroll-left {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  @keyframes scroll-right {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100vw); }
+  }
+
+  .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 95%;
+  }
+
+  .hbd {
+    font-size: 8vw;
+    color: white;
+    text-shadow:
+      0 0 20px #ff0,
+      0 0 40px #f0f,
+      5px 5px 0 #000,
+      -5px -5px 0 #f00,
+      0 0 80px #fff;
+    animation: pulse 0.6s ease-in-out infinite;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .name {
+    font-size: 14vw;
+    background: linear-gradient(90deg, #ff0, #f0f, #0ff, #fa0, #ff0);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow-text 2s linear infinite, wobble 1s ease-in-out infinite;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: 0.1em;
+    -webkit-text-stroke: 3px black;
+  }
+
+  @keyframes rainbow-text {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .star {
+    position: absolute;
+    font-size: 6rem;
+    color: yellow;
+    text-shadow: 0 0 20px orange, 0 0 40px red;
+    animation: spin 2s linear infinite;
+    z-index: 5;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+  }
+
+  .confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: -20px;
+    animation: fall linear infinite;
+    z-index: 15;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0); }
+    100% { transform: translateY(110vh) rotate(1080deg); }
+  }
+
+  .flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    mix-blend-mode: overlay;
+    animation: flash 0.8s ease-in-out infinite;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 30;
+  }
+
+  @keyframes flash {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0.35; }
+  }
+
+  #tap-hint {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    color: yellow;
+    font-size: 10vw;
+    text-shadow: 0 0 20px red, 4px 4px 0 black;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-weight: 900;
+    animation: pulse 0.5s ease-in-out infinite;
+    padding: 0 5vw;
+    line-height: 1.2;
+  }
+
+  .burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255,255,0,0.15) 0deg 10deg,
+      transparent 10deg 20deg
+    );
+    animation: spin 20s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="burst"></div>
+
+<div class="marquee top">★ ПОЗДРАВЛЯЕМ ★ УРААА ★ С ПРАЗДНИКОМ ★ ПОЗДРАВЛЯЕМ ★ УРААА ★ С ПРАЗДНИКОМ ★</div>
+
+<div class="center">
+  <div class="hbd">С ДНЁМ РОЖДЕНИЯ</div>
+  <div class="name" id="name">?</div>
+</div>
+
+<div class="marquee bottom">♪ УРА УРА УРА ♪ МНОГАЯ ЛЕТА ♪ ПОЗДРАВЛЯЕМ ♪ УРА УРА УРА ♪ МНОГАЯ ЛЕТА ♪</div>
+
+<div class="star" style="top: 12%; left: 5%;">★</div>
+<div class="star" style="top: 15%; right: 5%; animation-direction: reverse; animation-duration: 3s;">★</div>
+<div class="star" style="bottom: 18%; left: 8%; animation-duration: 2.5s;">★</div>
+<div class="star" style="bottom: 15%; right: 8%; animation-direction: reverse; animation-duration: 1.8s;">★</div>
+<div class="star" style="top: 45%; left: 2%; animation-duration: 4s;">✦</div>
+<div class="star" style="top: 48%; right: 2%; animation-direction: reverse; animation-duration: 3.5s;">✦</div>
+
+<div id="confetti-container"></div>
+
+<div class="flash"></div>
+
+<div id="tap-hint">ТАПНИ ДЛЯ МУЗЫКИ ♪</div>
+
+<audio id="song" src="allegrova.mp3" autoplay loop></audio>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || '';
+  document.getElementById('name').textContent = name.toUpperCase() + '!';
+  document.title = 'С ДНЁМ РОЖДЕНИЯ, ' + name + '!';
+
+  const colors = ['#ff0080', '#ff8c00', '#ffed00', '#00ff00', '#00d4ff', '#ff00ff', '#ffffff', '#ff0000'];
+  const container = document.getElementById('confetti-container');
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 3) + 's';
+    c.style.animationDelay = Math.random() * 5 + 's';
+    if (Math.random() > 0.5) c.style.borderRadius = '50%';
+    container.appendChild(c);
+  }
+
+  const song = document.getElementById('song');
+  const tapHint = document.getElementById('tap-hint');
+  song.volume = 1.0;
+
+  song.play().catch(() => {
+    tapHint.style.display = 'flex';
+  });
+
+  const tryPlay = () => {
+    song.play().then(() => {
+      tapHint.style.display = 'none';
+    }).catch(() => {});
+  };
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('touchstart', tryPlay, { once: true });
+</script>
+
+</body>
+</html>
